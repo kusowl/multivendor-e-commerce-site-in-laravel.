@@ -14,10 +14,14 @@ class AuthenticatedSessionController extends Controller
 
     public function store(Request $request)
     {
-        if (! Auth::attempt([$request->email, $request->password])) {
+        ds($request);
+        if (! Auth::attempt($request->only(['email', 'password']))) {
             return back()->withErrors([
                 'email' => 'No matched account found',
             ]);
         }
+        $request->session()->regenerateToken();
+
+        return redirect()->intended(route('dashboard'));
     }
 }

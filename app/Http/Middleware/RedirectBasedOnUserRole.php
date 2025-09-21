@@ -19,7 +19,6 @@ class RedirectBasedOnUserRole
     {
         if (Auth::check()) {
             $role = Auth::user()->role;
-            ds($role);
             $route = match ($role) {
                 Roles::Admin->value => route('dashboard.admin'),
                 Roles::Customer->value => route('dashboard.customer'),
@@ -27,7 +26,6 @@ class RedirectBasedOnUserRole
                 Roles::DeliveryPartner->value => route('dashboard.partner'),
                 default => abort(403, 'Unauthorized role')
             };
-            ds($route);
 
             return redirect($route);
         }
